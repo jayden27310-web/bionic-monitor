@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
+using Path = System.IO.Path;
 using System.Management;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -64,7 +66,7 @@ public partial class MainWindow : Window
             _activeLog = newest.FullName;
             var text = ReadTail(_activeLog, 1_500_000);
             var promptMatches = Regex.Matches(text, @"prompt eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens\s*\(\s*([\d.]+)\s*tokens per second", RegexOptions.IgnoreCase);
-            var genMatches = Regex.Matches(text, @"eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens\s*\(\s*([\d.]+)\s*tokens per second", RegexOptions.IgnoreCase);
+            var genMatches = Regex.Matches(text, @"(?<!prompt )eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens\s*\(\s*([\d.]+)\s*tokens per second", RegexOptions.IgnoreCase);
 
             if (promptMatches.Count > 0)
             {
