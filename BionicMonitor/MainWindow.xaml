@@ -12,7 +12,7 @@
         </Grid.RowDefinitions>
         <DockPanel Grid.Row="0" Margin="0,0,0,22">
             <StackPanel>
-                <TextBlock Text="BIONIC MONITOR" FontSize="25" FontWeight="Bold" LetterSpacing="2"/>
+                <TextBlock Text="BIONIC MONITOR" FontSize="25" FontWeight="Bold"/>
                 <TextBlock Text="Live local model performance" Foreground="{StaticResource MutedBrush}" Margin="1,4,0,0"/>
             </StackPanel>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
